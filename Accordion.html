@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        font-family: "Arial", sans-serif;
+        line-height: 1.6;
+        color: #333;
+        margin: 0;
+        padding: 20px;
+        background-color: #f5f5f5;
+      }
+ 
+      .accordion {
+        max-width: 600px;
+        margin: 0 auto;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        background-color: #fff;
+        overflow: hidden;
+      }
+ 
+      .accordion-item {
+        border-bottom: 1px solid #eaeaea;
+      }
+ 
+      .accordion-item:last-child {
+        border-bottom: none;
+      }
+ 
+      .accordion-header {
+        padding: 15px 20px;
+        background-color: #ffffff;
+        cursor: pointer;
+        font-weight: 600;
+        position: relative;
+        transition: background-color 0.3s ease;
+      }
+ 
+      .accordion-header:hover {
+        background-color: #f9f9f9;
+      }
+ 
+      .accordion-header::after {
+        content: "+";
+        position: absolute;
+        right: 20px;
+        font-size: 18px;
+        font-weight: 700;
+      }
+ 
+      .accordion-item.active .accordion-header::after {
+        content: "−";
+      }
+ 
+      .accordion-content {
+        padding: 0 20px;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        background-color: #ffffff;
+      }
+ 
+      .accordion-item.active .accordion-header {
+        background-color: #f0f7ff;
+        color: #0066cc;
+      }
+ 
+      .accordion-content p {
+        margin: 15px 0;
+      }
+
+      button {
+        display: block;
+        margin: 20px auto;
+        padding: 10px 20px;
+        background-color: #0066cc;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: background-color 0.3s ease;
+      }
+
+      button:hover {
+        background-color: #0052a3;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="accordion">
+      <div class="accordion-item active">
+        <div class="accordion-header">Section 1</div>
+        <div class="accordion-content">
+          <p>
+            This is the content for section 1. It can contain any HTML elements.
+          </p>
+        </div>
+      </div>
+ 
+      <div class="accordion-item">
+        <div class="accordion-header">Section 2</div>
+        <div class="accordion-content">
+          <p>
+            This is the content for section 2. It can contain any HTML elements.
+          </p>
+        </div>
+      </div>
+ 
+      <div class="accordion-item">
+        <div class="accordion-header">Section 3</div>
+        <div class="accordion-content">
+          <p>
+            This is the content for section 3. It can contain any HTML elements.
+          </p>
+        </div>
+      </div>
+    </div>
+    <button>Open All</button>
+    <script>
+      const sections = document.getElementsByClassName('accordion-item');
+      const button = document.getElementsByTagName('button')[0];
+
+      let index = 0;
+      while (index < sections.length) {
+        const section = sections[index];
+        const contentBox = section.getElementsByClassName('accordion-content')[0];
+
+        const isOpen = section.classList.contains('active');
+        if (isOpen) {
+          contentBox.style.maxHeight = contentBox.scrollHeight + 'px';
+        }
+        
+        index = index + 1;
+      }
+
+      index = 0;
+      while (index < sections.length) {
+        const section = sections[index];
+        const title = section.getElementsByClassName('accordion-header')[0];
+        
+        title.onclick = function() {
+          const thisSection = this.parentElement;
+          const thisContent = thisSection.getElementsByClassName('accordion-content')[0];
+          
+          const isOpen = thisSection.classList.contains('active');
+          
+          if (isOpen) {
+            thisSection.classList.remove('active');
+            thisContent.style.maxHeight = '0';
+          } else {
+            thisSection.classList.add('active');
+            thisContent.style.maxHeight = thisContent.scrollHeight + 'px';
+          }
+        };
+        
+        index = index + 1;
+      }
+
+      button.onclick = function() {
+        const firstSection = sections[0];
+        const allOpen = firstSection.classList.contains('active');
+        
+        if (allOpen) {
+          button.textContent = 'Open All';
+          
+          let index = 0;
+          while (index < sections.length) {
+            const section = sections[index];
+            const contentBox = section.getElementsByClassName('accordion-content')[0];
+            
+            section.classList.remove('active');
+            contentBox.style.maxHeight = '0';
+            
+            index = index + 1;
+          }
+        } else {
+          button.textContent = 'Close All';
+          
+          let index = 0;
+          while (index < sections.length) {
+            const section = sections[index];
+            const contentBox = section.getElementsByClassName('accordion-content')[0];
+            
+            section.classList.add('active');
+            contentBox.style.maxHeight = contentBox.scrollHeight + 'px';
+            
+            index = index + 1;
+          }
+        }
+      };
+    </script>
+  </body>
+</html>
